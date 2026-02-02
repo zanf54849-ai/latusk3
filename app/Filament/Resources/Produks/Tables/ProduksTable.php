@@ -23,7 +23,7 @@ class ProduksTable
                     ->square()
                     ->size(50),
                 TextColumn::make('nama')
-                    ->label('Fragrance')
+                    ->label('Parfume')
                     ->description(fn ($record) => $record->kode)
                     ->weight('bold')
                     ->sortable()
@@ -39,7 +39,7 @@ class ProduksTable
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('jenis')
-                    ->label('Family')
+                    ->label('Jenis')
                     ->badge()
                     ->color('gray')
                     ->sortable()

@@ -28,7 +28,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(\App\Filament\Pages\Auth\Login::class)
-            ->brandName('LUXE.')
+            ->brandName('MOTOR PARTS.')
+            ->font('Inter')
+            ->sidebarCollapsibleOnDesktop()
             ->colors([
                 'primary' => [
                     50 => '#fcf9ed',
@@ -52,8 +54,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                // Removed default widgets
             ])
             ->middleware([
                 EncryptCookies::class,

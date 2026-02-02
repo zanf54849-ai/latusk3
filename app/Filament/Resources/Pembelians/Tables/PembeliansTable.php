@@ -22,7 +22,7 @@ class PembeliansTable
                     ->sortable()
                     ->weight('bold'),
                 TextColumn::make('produk.nama')
-                    ->label('Collection Item')
+                    ->label('Product')
                     ->icon('heroicon-o-beaker')
                     ->sortable()
                     ->searchable(),

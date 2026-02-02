@@ -12,11 +12,11 @@ class PembelianCon extends Controller
     {
         DB::transaction(function () use ($request) {
             // insert data ke table tbpembelian
-            $data = DB::table('pembelians')->count();
-            $result = $data + 1;
+            $timestamp = now()->format('His');
+            $random = rand(10, 99);
 
             DB::table('pembelians')->insert([
-                'kode_pembelian' => "P-" . $request->kodeproduk . "-" . Auth::user()->id . $result,
+                'kode_pembelian' => "P-" . $request->kodeproduk . "-" . Auth::user()->id . "-" . $timestamp . $random,
                 'produk_id' => $request->kodeproduk,
                 'banyak' => $request->banyak,
                 'bayar' => $request->harga * $request->banyak,
