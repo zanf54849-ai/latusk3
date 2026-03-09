@@ -9,21 +9,26 @@ class Pembelian extends Model
 {
     use HasFactory;
 
-    
     protected $fillable = [
         'kode_pembelian',
         'produk_id',
         'banyak',
         'bayar',
         'user_id',
-        'status'
+        'status',
+        'nama_penerima',
+        'alamat',
+        'telepon',
+        'catatan',
     ];
+
     public function produk()
     {
-        return $this->belongsTo(produk::class);
+        return $this->belongsTo(Produk::class);
     }
+
     public function user()
     {
-        return $this->belongsTo(user::class);
+        return $this->belongsTo(User::class);
     }
 }

@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(\App\Filament\Pages\Auth\Login::class)
-            ->brandName('MOTOR PARTS.')
+            ->brandName('VOLTEV.')
             ->font('Inter')
             ->sidebarCollapsibleOnDesktop()
             ->colors([

@@ -23,7 +23,7 @@ class CompletedOrders extends BaseWidget
     {
         return $table
             ->query(
-                Pembelian::query()->where('status', 'Selesai')->latest()->limit(5)
+                Pembelian::query()->where('status', 'Sampai')->latest()->limit(5)
             )
             ->heading('Recently Completed Collections')
             ->columns([
@@ -49,7 +49,7 @@ class CompletedOrders extends BaseWidget
             ])
             ->actions([
                 \Filament\Actions\Action::make('view')
-                    ->url(fn (Pembelian $record): string => "/admin/pembelians/{$record->id}")
+                    ->url(fn(Pembelian $record): string => "/admin/pembelians/{$record->id}")
                     ->icon('heroicon-m-eye'),
             ]);
     }

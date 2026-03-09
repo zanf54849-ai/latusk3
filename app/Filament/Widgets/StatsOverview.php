@@ -16,7 +16,7 @@ class StatsOverview extends BaseWidget
         $user = auth()->user();
 
         if ($user->role === 'Admin') {
-            $revenue = Pembelian::where('status', 'Selesai')->sum('bayar');
+            $revenue = Pembelian::where('status', 'Sampai')->sum('bayar');
             $ordersCount = Pembelian::count();
             $productsCount = Produk::count();
 
@@ -41,7 +41,7 @@ class StatsOverview extends BaseWidget
 
         // Stats for Guest
         $myOrdersCount = Pembelian::where('user_id', $user->id)->count();
-        $myCompletedOrders = Pembelian::where('user_id', $user->id)->where('status', 'Selesai')->count();
+        $myCompletedOrders = Pembelian::where('user_id', $user->id)->where('status', 'Sampai')->count();
 
         return [
             Stat::make('My Orders', $myOrdersCount)
@@ -49,7 +49,7 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-shopping-bag')
                 ->color('primary'),
 
-            Stat::make('Completed Orders', $myCompletedOrders)
+            Stat::make('Order Arrived', $myCompletedOrders)
                 ->description('Successfully delivered items')
                 ->descriptionIcon('heroicon-m-check-badge')
                 ->color('success'),

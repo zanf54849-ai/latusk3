@@ -42,20 +42,31 @@ class PembeliansTable
                     ->color('primary'),
                 TextColumn::make('status')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'Verifikasi' => 'gray',
                         'Proses' => 'warning',
                         'Kirim' => 'info',
                         'Sampai' => 'success',
                         'Selesai' => 'primary',
                     })
-                    ->icon(fn (string $state): string => match ($state) {
+                    ->icon(fn(string $state): string => match ($state) {
                         'Verifikasi' => 'heroicon-m-clock',
                         'Proses' => 'heroicon-m-arrow-path',
                         'Kirim' => 'heroicon-m-truck',
                         'Sampai' => 'heroicon-m-check-badge',
                         'Selesai' => 'heroicon-m-sparkles',
                     }),
+                TextColumn::make('nama_penerima')
+                    ->label('Recipient')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('telepon')
+                    ->label('Phone')
+                    ->searchable(),
+                TextColumn::make('alamat')
+                    ->label('Address')
+                    ->wrap()
+                    ->limit(50),
                 TextColumn::make('created_at')
                     ->label('Purchase Date')
                     ->dateTime()
